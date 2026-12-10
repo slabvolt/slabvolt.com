@@ -1,0 +1,26 @@
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { ScopePanel } from "@/components/ScopePanel";
+import { SpecPanel } from "@/components/SpecPanel";
+import { StatusPanel } from "@/components/StatusPanel";
+
+export default function HomePage() {
+  return (
+    <>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
+      <Header />
+      <main id="content" tabIndex={-1}>
+        <Hero />
+        <div className="wrap stack">
+          <ScopePanel />
+          <SpecPanel />
+          <StatusPanel />
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
