@@ -1,1 +1,44 @@
-# slabvolt.com
+# Slabvolt™
+
+Public landing site for [slabvolt.com](https://slabvolt.com).
+
+Slabvolt is an open-source ESP32 circuit simulator written in Rust. It runs real, unmodified ESP32 firmware against an analog circuit solved the way SPICE solves it, checked against ngspice to within 1%. The clock is a deterministic 1 picosecond. A bill of materials (part numbers, supplier links, ZAR prices) stays with the circuit as you build.
+
+Status: pre-alpha 0.0.1. ESP32-C3 works end to end. Licence: [AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html).
+
+The simulator was formerly named Ohmforge. Source currently lives at [github.com/sjnorval/Ohmforge](https://github.com/sjnorval/Ohmforge) and will move to github.com/slabvolt.
+
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Build
+
+```sh
+npm run build
+```
+
+`output: 'export'` writes a static site to `out/`. `npm run lint` and `npm run typecheck` check the project.
+
+To preview the export:
+
+```sh
+npx serve out
+```
+
+## Deploy
+
+The site deploys on Vercel, including the free Hobby plan, with the default Next.js settings. Connect the repository and leave the framework preset on Next.js. No `vercel.json` is required.
+
+## Brand and type
+
+Logo files live in `public/brand/`. Use those files as they are. SLAB stays white and VOLT stays signal orange (`#ff5a14`). Do not recolour, retype, or redraw the wordmark.
+
+Interface text is JetBrains Mono NL (no ligatures), self-hosted from `fonts/`. The font is under the SIL Open Font License; see `fonts/OFL.txt`.
