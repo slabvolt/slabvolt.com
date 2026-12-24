@@ -2,6 +2,8 @@ import { ExternalLink } from "@/components/ExternalLink";
 import {
   AUTHOR_GITHUB,
   AUTHOR_NAME,
+  INTEROP_LICENSE_NAME,
+  INTEROP_LICENSE_URL,
   LICENSE_NAME,
   LICENSE_URL,
   REPO_URL,
@@ -13,9 +15,13 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap">
         <p className="footer-name">Slabvolt™</p>
+        <p className="footer-note">Formerly Ohmforge.</p>
         <p>
-          <ExternalLink href={LICENSE_URL}>{LICENSE_NAME}</ExternalLink>
+          Licence: <ExternalLink href={LICENSE_URL}>{LICENSE_NAME}</ExternalLink>
+          {" · "}
+          interop crates <ExternalLink href={INTEROP_LICENSE_URL}>{INTEROP_LICENSE_NAME}</ExternalLink>
         </p>
+        <p>A commercial licence is available separately.</p>
         <p>
           Built by <ExternalLink href={AUTHOR_GITHUB}>{AUTHOR_NAME}</ExternalLink> in South
           Africa.
@@ -23,9 +29,6 @@ export function Footer() {
         <p className="footer-links">
           <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
           <ExternalLink href={X_URL}>X</ExternalLink>
-        </p>
-        <p className="footer-note">
-          Formerly Ohmforge.
         </p>
       </div>
     </footer>

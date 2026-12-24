@@ -96,7 +96,7 @@ main:focus {
 }
 
 .wrap {
-  width: min(920px, calc(100% - 32px));
+  width: min(1280px, calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -144,9 +144,26 @@ main:focus {
   text-decoration: none;
 }
 
+.deck-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0 28px;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
 .hero {
-  padding: 8px 0 28px;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 4px 8px 0;
+  text-align: left;
 }
 
 .hero h1 {
@@ -155,9 +172,16 @@ main:focus {
 
 .hero-mark {
   display: block;
-  width: min(400px, 88vw);
+  width: min(320px, 100%);
   height: auto;
-  margin-inline: auto;
+}
+
+.formerly {
+  margin: 16px 0 0;
+  color: var(--signal);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .not-found {
@@ -167,6 +191,11 @@ main:focus {
 
 .not-found .pitch {
   margin-top: 16px;
+  margin-inline: auto;
+}
+
+.not-found .actions {
+  justify-content: center;
 }
 
 .status-code {
@@ -179,18 +208,17 @@ main:focus {
 }
 
 .pitch {
-  margin: 4px auto 0;
+  margin: 12px 0 0;
   max-width: 38em;
   color: var(--text);
   font-size: 16px;
   line-height: 1.55;
-  text-wrap: balance;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
   margin-top: 22px;
 }
@@ -203,6 +231,7 @@ main:focus {
   min-width: 200px;
   padding: 0 16px;
   border: 1px solid var(--rule);
+  border-radius: 0;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -229,23 +258,19 @@ main:focus {
 .nav a:hover,
 .nav a:active,
 .btn:hover,
-.btn:active {
+.btn:active,
+.scope-btn:hover,
+.scope-btn:active {
   background: var(--text);
   border-color: var(--text);
   color: var(--ink);
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-bottom: 28px;
 }
 
 .panel {
   position: relative;
   background: var(--panel);
   border: 1px solid var(--rule);
+  border-radius: 0;
 }
 
 .bracket {
@@ -319,20 +344,12 @@ main:focus {
   background: var(--signal);
 }
 
-.channels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+.scope-preset-name {
+  margin: 0;
+  color: var(--text-dim);
   font-size: 12px;
   letter-spacing: 0.12em;
-}
-
-.ch-cyan {
-  color: var(--cyan);
-}
-
-.ch-magenta {
-  color: var(--magenta);
+  text-transform: uppercase;
 }
 
 .panel-body {
@@ -341,6 +358,76 @@ main:focus {
 
 .plot-body {
   padding: 12px;
+}
+
+.scope-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.preset-row,
+.channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scope-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.scope-btn.is-on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ink);
+}
+
+.ch-toggle.ch-cyan {
+  color: var(--cyan);
+}
+
+.ch-toggle.ch-magenta {
+  color: var(--magenta);
+}
+
+.ch-toggle.ch-acid {
+  color: var(--acid);
+}
+
+.ch-toggle.ch-yellow {
+  color: var(--acid-yellow);
+}
+
+.ch-toggle.is-on {
+  background: transparent;
+  border-color: currentColor;
+}
+
+.ch-toggle:not(.is-on) {
+  color: var(--text-dim);
+  border-color: var(--rule-dim);
+}
+
+.ch-toggle:hover,
+.ch-toggle:active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ink);
 }
 
 .plot {
@@ -394,6 +481,59 @@ main:focus {
   }
 }
 
+.scope-summary,
+.scope-note {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.scope-note {
+  color: var(--text-dim);
+}
+
+.scope-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 12px 0 0;
+  border-top: 1px solid var(--rule-dim);
+}
+
+.scope-readout > div {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-dim);
+}
+
+.scope-readout dt {
+  color: var(--text-dim);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scope-readout dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.scope-readout .is-off dd {
+  color: var(--text-dim);
+}
+
+.ch-cyan {
+  color: var(--cyan);
+}
+
+.ch-magenta {
+  color: var(--magenta);
+}
+
 .spec-table {
   width: 100%;
   border-collapse: collapse;
@@ -427,6 +567,12 @@ main:focus {
   font-size: 15px;
 }
 
+.status-release {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -456,9 +602,36 @@ main:focus {
   background: var(--acid);
 }
 
+.status-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.status-grid h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.status-list {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.status-list li + li {
+  margin-top: 8px;
+}
+
 .note {
   margin: 16px 0 4px;
-  max-width: 62ch;
+  max-width: 72ch;
   color: var(--text);
   font-size: 14px;
   line-height: 1.55;
@@ -515,13 +688,43 @@ main:focus {
 }
 
 .footer-note {
-  margin-top: 12px;
-  color: var(--text-dim);
+  margin-top: 4px;
+  color: var(--signal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 960px) {
+  .deck,
+  .status-grid,
+  .scope-readout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 8px 0 4px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-mark {
+    width: min(280px, 78vw);
+    margin-inline: auto;
+  }
+
+  .pitch {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+
+  .actions {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
   .wrap {
-    width: min(920px, calc(100% - 24px));
+    width: min(1280px, calc(100% - 24px));
   }
 
   .brand img {
@@ -544,6 +747,11 @@ main:focus {
 
   .pitch {
     font-size: 15px;
+  }
+
+  .scope-readout > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
 
