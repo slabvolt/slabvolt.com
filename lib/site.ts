@@ -2,7 +2,7 @@ export const SITE_URL = "https://slabvolt.com";
 export const SITE_NAME = "Slabvolt";
 export const DESCRIPTION =
   "Open-source ESP32 circuit simulator written in Rust. Run real, unmodified firmware against a SPICE-grade analog circuit.";
-export const REPO_URL = "https://github.com/sjnorval/Ohmforge";
+export const REPO_URL = "https://github.com/slabvolt/slabvolt";
 export const X_URL = "https://x.com/j4mj4r";
 export const AUTHOR_NAME = "Stefan Norval";
 export const AUTHOR_GITHUB = "https://github.com/sjnorval";

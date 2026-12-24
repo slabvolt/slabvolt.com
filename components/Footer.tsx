@@ -25,7 +25,7 @@ export function Footer() {
           <ExternalLink href={X_URL}>X</ExternalLink>
         </p>
         <p className="footer-note">
-          Formerly Ohmforge. The source will move to github.com/slabvolt.
+          Formerly Ohmforge.
         </p>
       </div>
     </footer>
