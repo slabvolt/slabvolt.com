@@ -4,7 +4,7 @@ Public landing site for [slabvolt.com](https://slabvolt.com).
 
 Slabvolt is an open-source ESP32 circuit simulator written in Rust. It runs real, unmodified ESP32 firmware against an analog circuit solved the way SPICE solves it, checked against ngspice to within 1%. The clock is a deterministic 1 picosecond. A bill of materials (part numbers, supplier links, ZAR prices) stays with the circuit as you build.
 
-Status: pre-alpha 0.0.1. ESP32-C3 works end to end. Licence: [AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html).
+Status: pre-alpha 0.0.1. ESP32-C3 works end to end. Licence: [AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html). Interop crates: MIT OR Apache-2.0. A commercial licence is available separately.
 
 The simulator was formerly named Ohmforge. The source lives at [github.com/slabvolt/slabvolt](https://github.com/slabvolt/slabvolt).
 
