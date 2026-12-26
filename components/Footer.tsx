@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ExternalLink } from "@/components/ExternalLink";
 import {
   AUTHOR_GITHUB,
@@ -6,6 +7,7 @@ import {
   INTEROP_LICENSE_URL,
   LICENSE_NAME,
   LICENSE_URL,
+  NAV_PAGES,
   REPO_URL,
   X_URL,
 } from "@/lib/site";
@@ -27,6 +29,11 @@ export function Footer() {
           Africa.
         </p>
         <p className="footer-links">
+          {NAV_PAGES.map((page) => (
+            <Link key={page.href} href={page.href}>
+              {page.label}
+            </Link>
+          ))}
           <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
           <ExternalLink href={X_URL}>X</ExternalLink>
         </p>

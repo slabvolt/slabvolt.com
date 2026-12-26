@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   title: "Slabvolt™ — ESP32 circuit simulator",
   description: DESCRIPTION,
   applicationName: "Slabvolt",
+  keywords: [
+    "Slabvolt",
+    "ESP32 circuit simulator",
+    "ESP32-C3",
+    "SPICE",
+    "Rust",
+  ],
   authors: [{ name: "Stefan Norval", url: "https://github.com/sjnorval" }],
   creator: "Stefan Norval",
   alternates: { canonical: "/" },
