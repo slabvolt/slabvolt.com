@@ -5,6 +5,9 @@ import { Header } from "@/components/Header";
 export default function NotFound() {
   return (
     <>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
       <Header />
       <main id="content" className="not-found wrap">
         <h1 className="status-code">

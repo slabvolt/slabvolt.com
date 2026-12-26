@@ -25,17 +25,17 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run build
 ```
 
-`output: 'export'` writes a static site to `out/`. `npm run lint` and `npm run typecheck` check the project.
+`npm run build` produces a Next.js production build. Pages are statically generated. `proxy.ts` serves Markdown when a client sends `Accept: text/markdown`. `npm run lint` and `npm run typecheck` check the project.
 
-To preview the export:
+To preview the production build:
 
 ```sh
-npx serve out
+npm start
 ```
 
 ## Deploy
 
-The site deploys on Vercel, including the free Hobby plan, with the default Next.js settings. Connect the repository and leave the framework preset on Next.js. No `vercel.json` is required.
+The site deploys on Vercel, including the free Hobby plan, with the default Next.js settings. Connect the repository and leave the framework preset on Next.js. No `vercel.json` is required. Content negotiation needs the Next.js server runtime, so the site is not a static `output: 'export'` build.
 
 ## Brand and type
 

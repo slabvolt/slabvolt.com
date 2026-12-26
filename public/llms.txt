@@ -1,0 +1,35 @@
+# Slabvolt
+
+> Slabvolt™ is an open-source ESP32 circuit simulator written in Rust. It runs real, unmodified ESP32-C3 firmware against a SPICE-grade analog circuit, checked against ngspice to within 1%, on a deterministic 1 ps clock, with a part.toml bill of materials.
+
+Base URL: https://slabvolt.com/
+
+Formerly Ohmforge. Pre-alpha 0.0.1. ESP32-C3 works end to end. Build from source; there are no released binaries yet.
+
+### When to use Slabvolt
+
+Use Slabvolt when you need to:
+
+- Run unmodified ESP32-C3 firmware against an analog circuit in one local simulation
+- Check analog behaviour with an MNA solver whose DC, AC, and transient results sit within 1% of ngspice
+- Keep manufacturer part numbers, supplier links, and ZAR prices with the circuit through `part.toml`
+- Drive the desktop app or the `slabvolt` CLI offline after building the Rust workspace
+
+Do not treat Slabvolt as a finished 1.0 product. The schematic editor, classic ESP32/S3, WASM web app, Wi-Fi, and MicroPython are still on the roadmap.
+
+## Pages
+
+- [Home](https://slabvolt.com/): Product overview, spec, and current status
+- [Compare](https://slabvolt.com/compare): Slabvolt next to Wokwi, Falstad, and ngspice
+- [Hardware](https://slabvolt.com/hardware): Engine, ESP32-C3, demos, instruments, and BOM reference
+- [About](https://slabvolt.com/about): Project background, licence, and author
+- [Contact](https://slabvolt.com/contact): Commercial licensing, bugs, and discussion paths
+- [Full notes](https://slabvolt.com/llms-full.txt): Longer Markdown notes for agents
+
+## Source
+
+- [GitHub repository](https://github.com/slabvolt/slabvolt): Source, issues, and releases path
+- [GitHub organisation](https://github.com/slabvolt): Project organisation
+- [Wiki](https://github.com/slabvolt/slabvolt/wiki): Getting started, parts, circuits, and FAQ
+- [Roadmap](https://github.com/slabvolt/slabvolt/blob/main/docs/ROADMAP.md): What works and what is planned
+- [Parts library](https://github.com/slabvolt/slabvolt/tree/main/parts): `part.toml` packs

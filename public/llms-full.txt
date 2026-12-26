@@ -1,0 +1,100 @@
+# Slabvolt
+
+> Slabvolt™ is an open-source ESP32 circuit simulator written in Rust. It runs real, unmodified ESP32-C3 firmware against a SPICE-grade analog circuit, checked against ngspice to within 1%, on a deterministic 1 ps clock, with a part.toml bill of materials.
+
+Base URL: https://slabvolt.com/
+
+Formerly Ohmforge. Pre-alpha 0.0.1. ESP32-C3 works end to end. The repository is https://github.com/slabvolt/slabvolt. The wiki is https://github.com/slabvolt/slabvolt/wiki.
+
+### When to use Slabvolt
+
+Use Slabvolt when the job is unmodified ESP32-C3 firmware plus an analog circuit, local Rust execution, SPICE-grade MNA results checked against ngspice, and a BOM with MPN, supplier, and ZAR pricing. Use a browser firmware lab, a sketch-style circuit simulator, or standalone ngspice when those tools match the job better. See https://slabvolt.com/compare.
+
+## Home
+
+Slabvolt runs real ESP32 firmware against a SPICE-grade analog circuit. Open source, written in Rust.
+
+Spec:
+
+- Firmware: real, unmodified
+- Solver: SPICE-grade, within 1% of ngspice
+- Clock: 1 ps, deterministic runs
+- BOM: part numbers, supplier links, ZAR prices
+
+Working today:
+
+- Analog solver: MNA DC, AC, and transient (R, C, L, sources, diodes/LEDs, BJT, MOSFET, switches), checked within 1% of ngspice
+- RISC-V core: RV32IMC + Zicsr + machine-mode traps (75 of 77 riscv-tests pass)
+- ESP32-C3 SoC: GPIO/IO MUX, UART0, SYSTIMER, timer groups and watchdogs, interrupt matrix, SPI flash + cache MMU, SAR ADC, LEDC PWM, I2C0; boots from ELF, flash image, or real Espressif ROM
+- 9 bundled demos: blink, polled and interrupt buttons, pot dimmer, LED fade, and NE555 circuits
+- Instruments: voltmeter, ammeter, scope, logic analyser with UART decode, UART console, bench supply face
+- Parts and BOM: self-contained part.toml packs with MPN, supplier links, and ZAR prices
+
+Roadmap items named on the site: schematic editor; KiCad export and breadboard view; GDB stub and virtual serial port; classic ESP32/S3 (Xtensa); WASM web app; Wi-Fi radio and MicroPython.
+
+## Compare
+
+https://slabvolt.com/compare
+
+Slabvolt: local Rust execution, unmodified ESP32-C3 firmware, MNA analog solver, part.toml BOM, offline desktop and CLI after a source build. Pre-alpha 0.0.1.
+
+Wokwi: browser simulator used to run firmware for ESP32 and other microcontroller boards.
+
+Falstad Circuit Simulator (CircuitJS): browser circuit simulator used to draw and watch analog and digital circuits.
+
+ngspice: open-source SPICE analog simulator. Slabvolt checks analog results against ngspice.
+
+## Hardware
+
+https://slabvolt.com/hardware
+
+Analog: modified nodal analysis, Newton-Raphson, sparse LU, adaptive timestepping. DC, AC, and transient within 1% of ngspice on the reference set.
+
+Clock: one deterministic 1 ps clock for CPU, peripherals, and analog solver.
+
+RISC-V: RV32IMC + Zicsr + machine-mode traps; 75 of 77 riscv-tests pass.
+
+ESP32-C3: real ROM boot, GPIO/IO MUX, UART0, SYSTIMER, SAR ADC, LEDC PWM, I2C0, plus timer groups, watchdogs, interrupt matrix, and SPI flash with cache MMU.
+
+Demos: blink, button, button-irq, dimmer, fade, ne555-astable, ne555-monostable, ne555-pwm-dimmer, esp32c3-555-clock.
+
+Instruments: voltmeter, ammeter, scope, logic analyser with UART decode, UART console, bench supply face.
+
+BOM: part.toml packs with MPN, supplier links, and ZAR prices.
+
+## About
+
+https://slabvolt.com/about
+
+Slabvolt was formerly named Ohmforge. Author: Stefan Norval, South Africa. GitHub: https://github.com/sjnorval. X: https://x.com/j4mj4r.
+
+Licence: AGPL-3.0-or-later for the application, analog solver, ESP32 emulation, instruments, and UI. Interop crates MIT OR Apache-2.0: slabvolt-netlist, slabvolt-parts, slabvolt-bom, slabvolt-kicad, slabvolt-circuit-format. A commercial licence is available separately. Parts, circuits, artwork, and docs: CC-BY-SA-4.0.
+
+Slabvolt™ is not a registered trademark.
+
+## Contact
+
+https://slabvolt.com/contact
+
+Commercial licensing: X https://x.com/j4mj4r or GitHub Discussions https://github.com/slabvolt/slabvolt/discussions.
+
+Bugs and features: https://github.com/slabvolt/slabvolt/issues/new/choose
+
+Security: do not file public issues; follow SECURITY.md in the repository.
+
+## Pages
+
+- [Home](https://slabvolt.com/)
+- [Compare](https://slabvolt.com/compare)
+- [Hardware](https://slabvolt.com/hardware)
+- [About](https://slabvolt.com/about)
+- [Contact](https://slabvolt.com/contact)
+- [Short index](https://slabvolt.com/llms.txt)
+
+## Source
+
+- [GitHub repository](https://github.com/slabvolt/slabvolt)
+- [GitHub organisation](https://github.com/slabvolt)
+- [Wiki](https://github.com/slabvolt/slabvolt/wiki)
+- [Roadmap](https://github.com/slabvolt/slabvolt/blob/main/docs/ROADMAP.md)
+- [Parts library](https://github.com/slabvolt/slabvolt/tree/main/parts)
