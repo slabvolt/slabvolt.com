@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "@/components/ExternalLink";
-import { NAV_PAGES, REPO_URL, X_URL } from "@/lib/site";
+import { SiteNav } from "@/components/SiteNav";
 
 export function Header() {
   return (
@@ -17,15 +16,7 @@ export function Header() {
             loading="eager"
           />
         </Link>
-        <nav className="nav" aria-label="Site">
-          {NAV_PAGES.map((page) => (
-            <Link key={page.href} href={page.href}>
-              {page.label}
-            </Link>
-          ))}
-          <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
-          <ExternalLink href={X_URL}>X</ExternalLink>
-        </nav>
+        <SiteNav variant="header" />
       </div>
     </header>
   );

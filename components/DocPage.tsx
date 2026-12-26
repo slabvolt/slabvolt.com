@@ -5,10 +5,11 @@ import { Header } from "@/components/Header";
 type DocPageProps = {
   title: string;
   lead: string;
+  variant: "compare" | "hardware" | "about" | "contact";
   children: ReactNode;
 };
 
-export function DocPage({ title, lead, children }: DocPageProps) {
+export function DocPage({ title, lead, variant, children }: DocPageProps) {
   return (
     <>
       <a className="skip-link" href="#content">
@@ -16,7 +17,7 @@ export function DocPage({ title, lead, children }: DocPageProps) {
       </a>
       <Header />
       <main id="content" tabIndex={-1}>
-        <div className="wrap doc-page">
+        <div className={`wrap doc-page doc-${variant}`}>
           <header className="doc-intro">
             <h1>{title}</h1>
             <p className="pitch">{lead}</p>

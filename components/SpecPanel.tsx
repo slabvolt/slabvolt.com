@@ -12,11 +12,19 @@ export function SpecPanel() {
     <Panel id="spec-title" title="Spec" led="signal">
       <table className="spec-table">
         <caption className="sr-only">Slabvolt specifications</caption>
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
         <tbody>
           {SPECS.map(([label, value]) => (
             <tr key={label}>
               <th scope="row">{label}</th>
-              <td>{value}</td>
+              <td>
+                <data value={value}>{value}</data>
+              </td>
             </tr>
           ))}
         </tbody>
