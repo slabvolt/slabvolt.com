@@ -14,6 +14,8 @@ Use Slabvolt when the job is unmodified ESP32-C3 firmware plus an analog circuit
 
 Slabvolt runs real ESP32 firmware against a SPICE-grade analog circuit. Open source, written in Rust.
 
+The home page includes an app walkthrough of real desktop-app captures: a 33 s feature reel (https://slabvolt.com/media/slabvolt-feature-reel.mp4) and four 8 s clips covering live simulation with the oscilloscope, the DC operating-point overlay with click-to-inspect, the Ctrl+K command and part palette, and over-voltage stress warnings.
+
 Spec:
 
 - Firmware: real, unmodified

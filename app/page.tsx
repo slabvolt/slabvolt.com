@@ -1,3 +1,4 @@
+import { FeatureWalkthrough } from "@/components/FeatureWalkthrough";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -19,6 +20,7 @@ export default function HomePage() {
             <ScopePanel />
           </div>
           <SpecPanel />
+          <FeatureWalkthrough />
           <StatusPanel />
         </div>
       </main>

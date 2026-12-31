@@ -19,7 +19,7 @@ Do not treat Slabvolt as a finished 1.0 product. The schematic editor, classic E
 
 ## Pages
 
-- [Home](https://slabvolt.com/): Product overview, spec, and current status
+- [Home](https://slabvolt.com/): Product overview, spec, current status, and real-app video walkthroughs (33 s feature reel plus four 8 s feature clips)
 - [Compare](https://slabvolt.com/compare): Slabvolt next to Wokwi, Falstad, and ngspice
 - [Hardware](https://slabvolt.com/hardware): Engine, ESP32-C3, demos, instruments, and BOM reference
 - [About](https://slabvolt.com/about): Project background, licence, and author
