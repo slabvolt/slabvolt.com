@@ -9,7 +9,7 @@ export default function NotFound() {
         Skip to content
       </a>
       <Header />
-      <main id="content" className="not-found wrap">
+      <main id="content" className="not-found wrap" tabIndex={-1}>
         <h1 className="status-code">
           <span aria-hidden="true">404</span>
           <span className="sr-only">Page not found</span>

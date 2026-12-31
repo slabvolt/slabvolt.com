@@ -1,13 +1,5 @@
-export const SCOPE_VIEW_BOX = "0 0 800 320";
-
-const PLOT_LEFT = 20;
-const PLOT_RIGHT = 780;
-const PLOT_TOP = 20;
-const PLOT_BOTTOM = 300;
-const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
-const PLOT_HEIGHT = PLOT_BOTTOM - PLOT_TOP;
-const H_DIVS = 10;
-const V_DIVS = 8;
+export const SCOPE_H_DIVS = 10;
+export const SCOPE_V_DIVS = 8;
 
 export type ChannelColour = "cyan" | "magenta" | "acid" | "yellow";
 
@@ -18,6 +10,8 @@ export type ScopeChannel = {
   voltage: string;
   frequency: string;
   duty: string;
+  vpp: string;
+  voltsAt: (t: number) => number;
 };
 
 export type ScopePreset = {
@@ -25,9 +19,12 @@ export type ScopePreset = {
   label: string;
   timebase: string;
   scale: string;
+  trigger: string;
+  duration: number;
+  vMin: number;
+  vMax: number;
   summary: string;
   channels: ScopeChannel[];
-  traces: Record<string, string>;
 };
 
 const COLOUR_HEX: Record<ChannelColour, string> = {
@@ -41,128 +38,45 @@ export function channelHex(colour: ChannelColour): string {
   return COLOUR_HEX[colour];
 }
 
-function xAt(t: number, duration: number): number {
-  return PLOT_LEFT + (t / duration) * PLOT_WIDTH;
-}
-
-function yAt(volts: number, vMin: number, vMax: number): number {
-  const span = vMax - vMin;
-  const clamped = Math.min(vMax, Math.max(vMin, volts));
-  return PLOT_BOTTOM - ((clamped - vMin) / span) * PLOT_HEIGHT;
-}
-
-function pathFrom(points: Array<[number, number]>): string {
-  return points
-    .map(([x, y], index) => `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`)
-    .join("");
-}
-
-function sample(
-  duration: number,
-  steps: number,
-  vMin: number,
-  vMax: number,
-  voltsAt: (t: number) => number,
-): string {
-  const points: Array<[number, number]> = [];
-  for (let i = 0; i <= steps; i += 1) {
-    const t = (i / steps) * duration;
-    points.push([xAt(t, duration), yAt(voltsAt(t), vMin, vMax)]);
-  }
-  return pathFrom(points);
-}
-
-function squareWave(
-  duration: number,
-  period: number,
-  high: number,
-  low: number,
-  duty: number,
-  vMin: number,
-  vMax: number,
-): string {
-  const points: Array<[number, number]> = [];
+function squareVolts(period: number, high: number, low: number, duty: number) {
   const highTime = period * duty;
-  let t = 0;
-  let highNow = true;
-  points.push([xAt(0, duration), yAt(high, vMin, vMax)]);
-  while (t < duration - 1e-12) {
-    const slice = highNow ? highTime : period - highTime;
-    const next = Math.min(duration, t + slice);
-    const level = highNow ? high : low;
-    points.push([xAt(next, duration), yAt(level, vMin, vMax)]);
-    if (next >= duration) {
-      break;
-    }
-    highNow = !highNow;
-    points.push([xAt(next, duration), yAt(highNow ? high : low, vMin, vMax)]);
-    t = next;
-  }
-  return pathFrom(points);
+  return (t: number) => {
+    const phase = ((t % period) + period) % period;
+    return phase < highTime ? high : low;
+  };
 }
 
-function pwmFade(duration: number, period: number, high: number, vMin: number, vMax: number): string {
-  const points: Array<[number, number]> = [];
-  let t = 0;
-  points.push([xAt(0, duration), yAt(0, vMin, vMax)]);
-  while (t < duration - 1e-12) {
-    const duty = 0.08 + 0.84 * (t / duration);
-    const highTime = period * duty;
-    const riseEnd = Math.min(duration, t + highTime);
-    points.push([xAt(t, duration), yAt(high, vMin, vMax)]);
-    points.push([xAt(riseEnd, duration), yAt(high, vMin, vMax)]);
-    if (riseEnd >= duration) {
-      break;
-    }
-    points.push([xAt(riseEnd, duration), yAt(0, vMin, vMax)]);
-    const fallEnd = Math.min(duration, t + period);
-    points.push([xAt(fallEnd, duration), yAt(0, vMin, vMax)]);
-    t = fallEnd;
-  }
-  return pathFrom(points);
+function pwmFadeVolts(duration: number, period: number, high: number) {
+  return (t: number) => {
+    const wrapped = ((t % duration) + duration) % duration;
+    const duty = 0.08 + 0.84 * (wrapped / duration);
+    const phase = ((wrapped % period) + period) % period;
+    return phase < period * duty ? high : 0;
+  };
 }
 
-function ne555Capacitor(duration: number): string {
-  const vMin = 0;
-  const vMax = 5.5;
+function ne555CapVolts(): (t: number) => number {
   const vLow = 5 / 3;
   const vHigh = 10 / 3;
   const tHigh = 0.693 * (1000 + 10000) * 10e-6;
   const tLow = 0.693 * 10000 * 10e-6;
   const tauCharge = (1000 + 10000) * 10e-6;
   const tauDischarge = 10000 * 10e-6;
-  return sample(duration, 480, vMin, vMax, (t) => {
-    const period = tHigh + tLow;
-    const phase = t % period;
+  const period = tHigh + tLow;
+  return (t: number) => {
+    const phase = ((t % period) + period) % period;
     if (phase < tHigh) {
-      const start = vLow;
-      const target = 5;
-      return target + (start - target) * Math.exp(-phase / tauCharge);
+      return 5 + (vLow - 5) * Math.exp(-phase / tauCharge);
     }
-    const start = vHigh;
-    return start * Math.exp(-(phase - tHigh) / tauDischarge);
-  });
+    return vHigh * Math.exp(-(phase - tHigh) / tauDischarge);
+  };
 }
 
-function ne555Output(duration: number): string {
+function ne555OutVolts(): (t: number) => number {
   const tHigh = 0.693 * (1000 + 10000) * 10e-6;
   const tLow = 0.693 * 10000 * 10e-6;
-  const duty = tHigh / (tHigh + tLow);
-  return squareWave(duration, tHigh + tLow, 5, 0, duty, 0, 5.5);
+  return squareVolts(tHigh + tLow, 5, 0, tHigh / (tHigh + tLow));
 }
-
-export const SCOPE_GRID = (() => {
-  const parts: string[] = [];
-  for (let i = 0; i <= H_DIVS; i += 1) {
-    const x = PLOT_LEFT + (i / H_DIVS) * PLOT_WIDTH;
-    parts.push(`M${x} ${PLOT_TOP}V${PLOT_BOTTOM}`);
-  }
-  for (let i = 0; i <= V_DIVS; i += 1) {
-    const y = PLOT_TOP + (i / V_DIVS) * PLOT_HEIGHT;
-    parts.push(`M${PLOT_LEFT} ${y}H${PLOT_RIGHT}`);
-  }
-  return parts.join("");
-})();
 
 const BLINK_DURATION = 2;
 const FADE_DURATION = 0.002;
@@ -175,6 +89,10 @@ export const SCOPE_PRESETS: ScopePreset[] = [
     label: "ESP32-C3 BLINK",
     timebase: "200 ms/div",
     scale: "1 V/div",
+    trigger: "CH1 rise",
+    duration: BLINK_DURATION,
+    vMin: 0,
+    vMax: 8,
     summary: "GPIO8 toggles every 500 ms. 1 Hz, 50% duty, 3.3 V rail.",
     channels: [
       {
@@ -184,17 +102,20 @@ export const SCOPE_PRESETS: ScopePreset[] = [
         voltage: "0 to 3.3 V",
         frequency: "1 Hz",
         duty: "50%",
+        vpp: "3.3 V",
+        voltsAt: squareVolts(1, 3.3, 0, 0.5),
       },
     ],
-    traces: {
-      gpio8: squareWave(BLINK_DURATION, 1, 3.3, 0, 0.5, 0, 8),
-    },
   },
   {
     id: "fade",
     label: "LEDC PWM FADE",
     timebase: "200 µs/div",
     scale: "1 V/div",
+    trigger: "CH1 rise",
+    duration: FADE_DURATION,
+    vMin: 0,
+    vMax: 8,
     summary: "GPIO8 LEDC fade at 5 kHz, 8-bit. Duty ramps from 0% to 100% and back.",
     channels: [
       {
@@ -204,17 +125,20 @@ export const SCOPE_PRESETS: ScopePreset[] = [
         voltage: "0 to 3.3 V",
         frequency: "5 kHz",
         duty: "0 to 100%",
+        vpp: "3.3 V",
+        voltsAt: pwmFadeVolts(FADE_DURATION, 1 / 5000, 3.3),
       },
     ],
-    traces: {
-      gpio8: pwmFade(FADE_DURATION, 1 / 5000, 3.3, 0, 8),
-    },
   },
   {
     id: "ne555",
     label: "NE555 ASTABLE",
     timebase: "50 ms/div",
     scale: "1 V/div",
+    trigger: "CH2 rise",
+    duration: NE555_DURATION,
+    vMin: 0,
+    vMax: 8,
     summary: "NE555 astable at about 6.7 Hz. Timing capacitor swings between VCC/3 and 2VCC/3 on a 5 V supply.",
     channels: [
       {
@@ -224,6 +148,8 @@ export const SCOPE_PRESETS: ScopePreset[] = [
         voltage: "1.67 to 3.33 V",
         frequency: "about 6.7 Hz",
         duty: "n/a",
+        vpp: "1.67 V",
+        voltsAt: ne555CapVolts(),
       },
       {
         id: "out",
@@ -232,18 +158,20 @@ export const SCOPE_PRESETS: ScopePreset[] = [
         voltage: "high / low",
         frequency: "about 6.7 Hz",
         duty: "about 52%",
+        vpp: "5.0 V",
+        voltsAt: ne555OutVolts(),
       },
     ],
-    traces: {
-      cap: ne555Capacitor(NE555_DURATION),
-      out: ne555Output(NE555_DURATION),
-    },
   },
   {
     id: "dimmer",
     label: "POT DIMMER / ADC",
     timebase: "500 µs/div",
     scale: "1 V/div",
+    trigger: "CH2 rise",
+    duration: DIMMER_DURATION,
+    vMin: 0,
+    vMax: 8,
     summary: "Pot at mid travel on GPIO2. Firmware maps 0 to 2500 mV to 0 to 100% LEDC duty at 1 kHz on GPIO8.",
     channels: [
       {
@@ -253,6 +181,8 @@ export const SCOPE_PRESETS: ScopePreset[] = [
         voltage: "1.65 V DC",
         frequency: "DC",
         duty: "n/a",
+        vpp: "0 V",
+        voltsAt: () => 1.65,
       },
       {
         id: "gpio8",
@@ -261,11 +191,9 @@ export const SCOPE_PRESETS: ScopePreset[] = [
         voltage: "0 to 3.3 V",
         frequency: "1 kHz",
         duty: "66%",
+        vpp: "3.3 V",
+        voltsAt: squareVolts(0.001, 3.3, 0, 0.66),
       },
     ],
-    traces: {
-      gpio2: sample(DIMMER_DURATION, 80, 0, 8, () => 1.65),
-      gpio8: squareWave(DIMMER_DURATION, 0.001, 3.3, 0, 0.66, 0, 8),
-    },
   },
 ];

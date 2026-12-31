@@ -14,7 +14,10 @@ export function Hero() {
         priority
         unoptimized
       />
-      <h1>Slabvolt™ — Open-source ESP32 circuit simulator</h1>
+      <h1>
+        Slabvolt™
+        <span>Open-source ESP32 circuit simulator</span>
+      </h1>
       <p className="formerly">Formerly Ohmforge.</p>
       <p className="pitch">
         Run real ESP32 firmware against a SPICE-grade analog circuit. Open source, written in

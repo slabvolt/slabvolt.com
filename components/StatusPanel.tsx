@@ -26,10 +26,6 @@ export function StatusPanel() {
       <p className="status-release">
         Release: Pre-alpha 0.0.1 · ESP32-C3 end to end
       </p>
-      <ul className="pills">
-        <li className="pill">Pre-alpha 0.0.1</li>
-        <li className="pill">ESP32-C3 end to end</li>
-      </ul>
       <div className="status-grid">
         <section aria-labelledby="working-title">
           <h3 id="working-title">Working today</h3>

@@ -14,11 +14,11 @@ export default function HomePage() {
       <Header />
       <main id="content" tabIndex={-1}>
         <div className="wrap deck-page">
-          <div className="deck">
+          <div className="stage">
             <Hero />
-            <SpecPanel />
+            <ScopePanel />
           </div>
-          <ScopePanel />
+          <SpecPanel />
           <StatusPanel />
         </div>
       </main>
