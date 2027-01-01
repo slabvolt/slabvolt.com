@@ -18,7 +18,7 @@ const jetbrainsMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Slabvolt™ — ESP32 circuit simulator",
+  title: "Slabvolt™: ESP32 circuit simulator",
   description: DESCRIPTION,
   applicationName: "Slabvolt",
   keywords: [
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Slabvolt",
-    title: "Slabvolt™ — ESP32 circuit simulator",
+    title: "Slabvolt™: ESP32 circuit simulator",
     description: DESCRIPTION,
     locale: "en",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Slabvolt™ — ESP32 circuit simulator",
+    title: "Slabvolt™: ESP32 circuit simulator",
     description: DESCRIPTION,
     images: [OG_IMAGE],
     creator: "@j4mj4r",

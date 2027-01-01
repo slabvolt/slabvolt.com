@@ -19,7 +19,7 @@ export const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 export const INTEROP_LICENSE_NAME = "MIT OR Apache-2.0";
 export const INTEROP_LICENSE_URL = "https://github.com/slabvolt/slabvolt/blob/main/LICENSE-MIT";
 export const OG_IMAGE = "/brand/slabvolt-social-preview.png";
-export const LAST_MODIFIED = "2026-12-26";
+export const LAST_MODIFIED = "2027-01-01";
 
 export const NAV_PAGES = [
   { href: "/compare", label: "Compare" },
