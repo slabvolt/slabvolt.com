@@ -48,10 +48,20 @@ export default function AboutPage() {
         <section className="about-block" aria-labelledby="about-status-title">
           <h2 id="about-status-title">Status</h2>
           <p className="doc-copy">
-            Slabvolt is pre-alpha, version 0.0.1. The ESP32-C3 path works end to end today. The
-            rest of the ESP32 family, the web app, and most of the editing tools are still
-            ahead. The full checklist is on the{" "}
-            <ExternalLink href={ROADMAP_URL}>roadmap</ExternalLink>.
+            Slabvolt is pre-alpha, version 0.0.1. Build from source with Rust 1.95 or newer;
+            there are no tagged releases yet. The workspace contains 30 crates.
+          </p>
+          <p className="doc-copy">
+            The ESP32-C3 runs unmodified esp-hal, Arduino-ESP32 3.3.12, and ESP-IDF v5.3.2 MVP
+            demos. Classic ESP32 board packs for the 30-pin DevKit V1 and 38-pin DevKitC V4 run
+            firmware through an external QEMU process. A native Rust Xtensa LX6 CPU core MVP
+            exists, but it is not connected to a system-on-chip yet. There is also a Z80
+            breadboard computer example.
+          </p>
+          <p className="doc-copy">
+            The desktop app includes schematic and breadboard editors, and the CLI exports KiCad
+            schematics and netlists. Still planned: the WASM web app (currently a stub), Wi-Fi/BLE radio, MicroPython, ESP32-S3 and ESP32-C6, VS Code and Arduino IDE plugins, an MCP server, I2S, TWAI/CAN, and a WS2812 part pack. The full checklist is
+            on the <ExternalLink href={ROADMAP_URL}>roadmap</ExternalLink>.
           </p>
         </section>
       </div>

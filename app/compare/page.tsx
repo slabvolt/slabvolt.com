@@ -3,19 +3,19 @@ import { Panel } from "@/components/Panel";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Compare Slabvolt™ with Wokwi, Falstad, and ngspice",
+  title: "Compare Slabvolt™ with other types of circuit simulators",
   description:
-    "Factual comparison of Slabvolt with Wokwi, Falstad Circuit Simulator, and ngspice: local Rust execution, unmodified ESP32 firmware, MNA analog solve, and part.toml BOM tracking.",
+    "Slabvolt runs ESP32 firmware and an MNA analog solver locally in Rust, with part.toml BOM tracking. Compare it with browser-based MCU sandboxes, interactive browser circuit sketches, and standalone desktop SPICE tools.",
   path: "/compare",
 });
 
-const TOOLS = ["Slabvolt", "Wokwi", "Falstad", "ngspice"] as const;
+const TOOLS = ["Slabvolt", "Browser-based MCU sandboxes", "Interactive browser circuit sketches", "Standalone desktop SPICE tools"] as const;
 
 const ROWS = [
   ["Runs locally", "Desktop app and CLI after a source build", "Browser workflow", "Browser workflow", "Local SPICE engine"],
-  ["ESP32 firmware", "Unmodified ESP32-C3 firmware", "Firmware simulation for ESP32 and other boards", "Not an MCU firmware simulator", "Not an MCU firmware simulator"],
-  ["Analog solve", "MNA DC, AC, and transient, within 1% of ngspice", "Board and component simulation", "Interactive circuit simulation", "SPICE analog simulation"],
-  ["BOM", "part.toml packs with MPN, supplier, and ZAR price", "See Wokwi documentation", "See Falstad documentation", "SPICE netlist"],
+  ["ESP32 firmware", "Unmodified ESP32-C3 firmware; classic ESP32 through QEMU", "Firmware simulation for ESP32 and other boards", "Not an MCU firmware simulator", "Not an MCU firmware simulator"],
+  ["Analog solve", "MNA DC, AC, and transient, within 1% of ngspice on the reference set", "Board and component simulation", "Interactive circuit simulation", "SPICE analog simulation"],
+  ["BOM", "part.toml packs with MPN, supplier, and ZAR price; CSV, XLSX, and offline HTML export", "Varies by tool", "Varies by tool", "SPICE netlist"],
   ["Offline use", "Yes, after a source build", "Browser session", "Browser session", "Local install"],
 ] as const;
 
@@ -24,12 +24,12 @@ export default function ComparePage() {
     <DocPage
       variant="compare"
       title="Compare"
-      lead="Slabvolt™ next to Wokwi, Falstad, and ngspice. This page records what each tool is for. It does not rank them."
+      lead="Slabvolt™ next to browser-based MCU sandboxes, interactive browser circuit sketches, and standalone desktop SPICE tools."
     >
       <Panel id="compare-table-title" title="Comparison">
         <table className="compare-table">
           <caption className="sr-only">
-            Slabvolt compared with Wokwi, Falstad, and ngspice
+            Slabvolt compared with other types of circuit simulators
           </caption>
           <thead>
             <tr>
@@ -63,25 +63,26 @@ export default function ComparePage() {
             <dd>
               Use Slabvolt when you need unmodified ESP32-C3 firmware, a SPICE-grade analog
               solve, and a bill of materials from the same circuit, running locally in Rust.
-              Status is pre-alpha 0.0.1. There is no schematic editor yet.
+              The desktop app has schematic and breadboard editors. Status is pre-alpha 0.0.1.
             </dd>
           </div>
           <div>
-            <dt>ngspice</dt>
+            <dt>Standalone desktop SPICE tools</dt>
             <dd>
-              Use ngspice when you need a standalone analog SPICE solve. Slabvolt checks its
-              DC, AC, and transient results against ngspice.
+              Standalone desktop SPICE tools run analog circuit simulations from a netlist.
+              Slabvolt checks its DC, AC, and transient results against ngspice, within 1% on
+              the reference set.
             </dd>
           </div>
           <div>
-            <dt>Wokwi</dt>
-            <dd>Use Wokwi when you want a browser firmware lab for ESP32 and other boards.</dd>
+            <dt>Browser-based MCU sandboxes</dt>
+            <dd>These tools run firmware for ESP32 and other microcontroller boards in a browser.</dd>
           </div>
           <div>
-            <dt>Falstad</dt>
+            <dt>Interactive browser circuit sketches</dt>
             <dd>
-              Use Falstad Circuit Simulator when you want an interactive browser circuit
-              sketch.
+              These tools let you draw analog and digital circuits in a browser and watch them
+              interactively.
             </dd>
           </div>
         </dl>

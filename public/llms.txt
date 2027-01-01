@@ -4,23 +4,33 @@
 
 Base URL: https://slabvolt.com/
 
-Formerly Ohmforge. Pre-alpha 0.0.1. ESP32-C3 works end to end. Build from source; there are no released binaries yet.
+Formerly Ohmforge. Pre-alpha 0.0.1. ESP32-C3 works end to end. Build from source with Rust 1.95 or newer; there are no tagged releases yet. The workspace contains 30 crates.
 
 ### When to use Slabvolt
 
 Use Slabvolt when you need to:
 
 - Run unmodified ESP32-C3 firmware against an analog circuit in one local simulation
-- Check analog behaviour with an MNA solver whose DC, AC, and transient results sit within 1% of ngspice
-- Keep manufacturer part numbers, supplier links, and ZAR prices with the circuit through `part.toml`
+- Check analog behaviour with an MNA solver whose DC, AC, and transient results sit within 1% of ngspice on the reference set
+- Keep manufacturer part numbers, supplier links, and ZAR prices with the circuit through `part.toml` (64 official CC-BY-SA-4.0 part packs), export BOMs as CSV, XLSX, or offline HTML, and export circuits to KiCad
 - Drive the desktop app or the `slabvolt` CLI offline after building the Rust workspace
 
-Do not treat Slabvolt as a finished 1.0 product. The schematic editor, classic ESP32/S3, WASM web app, Wi-Fi, and MicroPython are still on the roadmap.
+### Current progress
+
+- ESP32-C3: GPIO/IO MUX, UART0 and UART1, SYSTIMER, timer groups and watchdogs, interrupt matrix, SPI flash and cache MMU, SAR ADC, LEDC PWM, I2C0 master and slave, GPSPI2 master and slave (SPI_CLOCK_REG timing), RMT, and minimal GDMA. Boots from ELF, flash image, or real Espressif ROM.
+- RMT and GDMA: RMT has 2 transmit and 2 receive channels, with carrier modulation and a receive glitch filter; tests cover a 24-bit WS2812B waveform. The minimal 3-channel GDMA controller handles memory-to-memory scatter/gather transfers and GPSPI2 transfers.
+- Firmware: unmodified esp-hal, Arduino-ESP32 3.3.12, and ESP-IDF v5.3.2 MVP demos for the ESP32-C3, covering blink, polled and interrupt buttons, potentiometer dimming, and LED fade.
+- Desktop app: The desktop app has nine bundled demos, a schematic editor, a breadboard view and editor, and themes. It displays signal flow, memory contents, and operating envelopes, with an oscilloscope and logic analyser.
+- Classic ESP32: the 30-pin DOIT ESP32 DevKit V1 and 38-pin Espressif ESP32-DevKitC V4 board packs work in circuit files, the CLI, and the desktop app. Running their firmware requires an external qemu-system-xtensa process. The native Rust Xtensa LX6 CPU core MVP runs independently and has yet to be connected to a system-on-chip.
+- Z80: The Z80 breadboard example is a Grant Searle compatible computer with ROM, 32 KB SRAM, an LED latch, and a serial UART.
+- Tooling: the CLI writes JSON and JUnit output, runs scenario sweeps, and exports waveforms as CSV, VCD, FST, or SPICE raw. It also exports KiCad schematics and netlists, packs and unpacks projects, and includes a part creator. A GDB server, the local slabvolt serve control API, a virtual serial port, and firmware hot reload are available.
+
+Do not treat Slabvolt as a finished 1.0 product. Still planned: the WASM web app (currently a stub), Wi-Fi/BLE radio, MicroPython, ESP32-S3 and ESP32-C6, VS Code and Arduino IDE plugins, an MCP server, I2S, TWAI/CAN, and a WS2812 part pack.
 
 ## Pages
 
 - [Home](https://slabvolt.com/): Product overview, spec, current status, and real-app video walkthroughs (33 s feature reel plus four 8 s feature clips)
-- [Compare](https://slabvolt.com/compare): Slabvolt next to Wokwi, Falstad, and ngspice
+- [Compare](https://slabvolt.com/compare): Slabvolt next to browser-based MCU sandboxes, interactive browser circuit sketches, and standalone desktop SPICE tools
 - [Hardware](https://slabvolt.com/hardware): Engine, ESP32-C3, demos, instruments, and BOM reference
 - [About](https://slabvolt.com/about): Project background, licence, and author
 - [Contact](https://slabvolt.com/contact): Commercial licensing, bugs, and discussion paths
