@@ -127,7 +127,7 @@ export default function HardwarePage() {
           </Panel>
           <Panel id="hw-bom-title" title="Parts and BOM">
             <p className="doc-copy">
-              The library has 64 official CC-BY-SA-4.0 part packs, each a self-contained{' '}
+              The library has 66 official CC-BY-SA-4.0 part packs, each a self-contained{' '}
               <code>part.toml</code> file that can carry a manufacturer part number, supplier
               links, and a ZAR price. <kbd>slabvolt bom</kbd> writes CSV, XLSX, or self-contained
               offline HTML, plus an optional build checklist. <kbd>slabvolt fab</kbd> exports

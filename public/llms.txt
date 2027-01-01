@@ -12,7 +12,7 @@ Use Slabvolt when you need to:
 
 - Run unmodified ESP32-C3 firmware against an analog circuit in one local simulation
 - Check analog behaviour with an MNA solver whose DC, AC, and transient results sit within 1% of ngspice on the reference set
-- Keep manufacturer part numbers, supplier links, and ZAR prices with the circuit through `part.toml` (64 official CC-BY-SA-4.0 part packs), export BOMs as CSV, XLSX, or offline HTML, and export circuits to KiCad
+- Keep manufacturer part numbers, supplier links, and ZAR prices with the circuit through `part.toml` (66 official CC-BY-SA-4.0 part packs), export BOMs as CSV, XLSX, or offline HTML, and export circuits to KiCad
 - Drive the desktop app or the `slabvolt` CLI offline after building the Rust workspace
 
 ### Current progress

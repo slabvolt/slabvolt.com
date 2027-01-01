@@ -11,7 +11,7 @@ const WORKING = [
   "Desktop app: nine bundled demos, schematic editor, breadboard view and editor, themes, signal-flow and memory views, operating-envelope view, scope, and logic analyser.",
   "Examples: a Grant Searle compatible computer with ROM, 32 KB SRAM, an LED latch, and a serial UART.",
   "Instruments: voltmeter, ammeter, scope, logic analyser with UART decode, UART console, bench supply face.",
-  "Parts and BOM: the library has 64 official CC-BY-SA-4.0 part packs, each a self-contained part.toml file that can carry a manufacturer part number, supplier links, and a ZAR price. slabvolt bom writes CSV, XLSX, or self-contained offline HTML, plus an optional build checklist. slabvolt fab exports KiCad schematics and netlists.",
+  "Parts and BOM: the library has 66 official CC-BY-SA-4.0 part packs, each a self-contained part.toml file that can carry a manufacturer part number, supplier links, and a ZAR price. slabvolt bom writes CSV, XLSX, or self-contained offline HTML, plus an optional build checklist. slabvolt fab exports KiCad schematics and netlists.",
   "Tooling: the CLI writes JSON and JUnit output, runs scenario sweeps, and exports waveforms as CSV, VCD, FST, or SPICE raw. It also exports KiCad schematics and netlists, packs and unpacks projects, and includes a part creator. A GDB server, the local slabvolt serve control API, a virtual serial port, and firmware hot reload are available.",
 ] as const;
 
